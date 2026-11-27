@@ -8,6 +8,7 @@
         "AlmanachHumour.json"
     ],
     "daysBeforePickableAgain": 180,
-    "upVoteReaction": "👍",
-    "downVoteReaction": "👎"
+    "mashupSettings": {
+        "numberOfEmojis": 2
+    }
 }
