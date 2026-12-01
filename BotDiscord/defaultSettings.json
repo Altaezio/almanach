@@ -1,0 +1,14 @@
+{
+    "almanach": {
+        "doSchedule": true,
+        "messageScheduleHour": 7,
+        "answerScheduleHour": 12,
+        "daysBeforePickableAgain": 180
+    },
+    "mashup": {
+        "doSchedule": true,
+        "messageScheduleHour": 10,
+        "messageScheduleDay": 6,
+        "numberOfEmojis": 2
+    }
+}

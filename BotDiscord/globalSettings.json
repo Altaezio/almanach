@@ -1,0 +1,8 @@
+{
+    "almanachDataFiles": [
+        "AlmanachCasseTete.json",
+        "AlmanachFous.json",
+        "AlmanachGeek.json",
+        "AlmanachHumour.json"
+    ]
+}

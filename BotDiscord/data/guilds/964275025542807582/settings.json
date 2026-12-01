@@ -1,0 +1,16 @@
+{
+    "almanach": {
+        "doSchedule": true,
+        "messageScheduleHour": 7,
+        "answerScheduleHour": 12,
+        "daysBeforePickableAgain": 180,
+        "channelId": "1357367559095324782"
+    },
+    "mashup": {
+        "doSchedule": true,
+        "messageScheduleHour": 10,
+        "messageScheduleDay": 6,
+        "numberOfEmojis": 2,
+        "channelId": "1577265444161847356"
+    }
+}
