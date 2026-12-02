@@ -1,5 +1,5 @@
 const { SlashCommandBuilder, MessageFlags } = require('discord.js');
-const { ScheduleAlmanach } = require('../../almanachScheduler.js');
+const almanachScheduler = require('../../almanachScheduler.js');
 const guildData = require('../../guildData.js');
 
 module.exports = {
@@ -10,7 +10,7 @@ module.exports = {
     async execute(interaction) {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         try {
-            if (ScheduleAlmanach(interaction.client, guildData.getGuildId(), guildData.getSettings().almanach))
+            if (almanachScheduler.ScheduleAlmanach(interaction.client, guildData.getGuildId(), guildData.getSettings().almanach))
                 await interaction.editReply({ content: `Almanach scheduled.` });
             else
                 await interaction.editReply({ content: `Almanach already scheduled.` });

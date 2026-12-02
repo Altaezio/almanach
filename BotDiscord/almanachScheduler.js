@@ -1,3 +1,4 @@
+const fs = require('node:fs');
 const { almanachDataFiles, } = require('./globalSettings.json');
 const schedule = require('node-schedule');
 const guildData = require('./guildData.js');
@@ -16,15 +17,26 @@ module.exports = {
         return true;
     },
 
-    async SendEphemeris(client, settings) {
-        const runningData = require('./data/RunningData.json');
+    async SendEphemeris(client, settings, forceNew = false) {
+        const runningDataPath = guildData.getFilePath("RunningData.json");
+        let runningData;
+        if (!fs.existsSync(runningDataPath)) {
+            runningData = {
+                "state": "startOfDay",
+                "lastMessages": []
+            }
+        }
+        else {
+            runningData = JSON.parse(fs.readFileSync(runningDataPath, 'utf8'));
+        }
+
         let dataChanged = false;
 
         const startExecTime = new Date();
 
         console.log('[' + startExecTime.toLocaleString('fr-FR') + ']: Current state: ' + runningData.state);
 
-        if (runningData.state != 'startOfDay') {
+        if (runningData.state != 'startOfDay' || forceNew) {
             let newDay = false;
             if (runningData.lastMessages.length == 0) {
                 newDay = true;
@@ -36,11 +48,10 @@ module.exports = {
                 }
             }
 
-            if (newDay) {
-                dataChanged = true;
+            if (newDay || forceNew) {
                 runningData.state = 'startOfDay';
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: New day!');
+                dataChanged = true;
+                console.log('[' + new Date().toLocaleString('fr-FR') + ']: New day!');
             }
         }
 
@@ -48,13 +59,11 @@ module.exports = {
         if (runningData.state == 'startOfDay') {
             const channel = client.channels.cache.get(settings.channelId);
             if (channel === undefined) {
+                console.error(`[` + new Date().toLocaleString('fr-FR') + `]: No channel found with id ${settings.channelId}`);
                 return;
             }
 
-            {
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: Sending message');
-            }
+            console.log(`[` + new Date().toLocaleString('fr-FR') + `]: Sending message`);
 
             const almanachFile = almanachDataFiles[Math.floor(almanachDataFiles.length * Math.random())];
             const almanachData = require('./data/' + almanachFile);
@@ -97,8 +106,8 @@ module.exports = {
             }
 
             runningData.state = 'messageSending';
-            const data = JSON.stringify(runningData, null, 4);
-            fs.writeFileSync(__dirname + '/data/RunningData.json', data);
+            this.SaveRunningData(runningData);
+
             await channel.send(chosenDay.text)
                 .then((message) => {
                     lastMessageData.messageId = message.id;
@@ -106,10 +115,9 @@ module.exports = {
             dataChanged = true;
             runningData.lastMessages.unshift(lastMessageData); // prepend
             runningData.state = 'messageSent';
-            {
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: Message sent');
-            }
+
+            console.log(`[` + new Date().toLocaleString('fr-FR') + `]: Message sent`);
+
             if (chosenDay.type != 'enigma') {
                 runningData.state = 'answerSent';
             }
@@ -117,18 +125,15 @@ module.exports = {
         else if (runningData.state == 'messageSent') {
             const channel = client.channels.cache.get(settings.channelId);
             if (channel === undefined) {
+                console.error('[' + new Date().toLocaleString('fr-FR') + `]: No channel found with id ${settings.channelId}`);
                 return;
             }
             if (runningData.lastMessages.length <= 0) {
-                const currentTime = new Date();
-                console.error('[' + currentTime.toLocaleString('fr-FR') + ']: No last message but wanted an anwser');
+                console.error('[' + new Date().toLocaleString('fr-FR') + ']: No last message but wanted an anwser');
                 return;
             }
 
-            {
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: Sending answer');
-            }
+            console.log('[' + new Date().toLocaleString('fr-FR') + ']: Sending answer');
 
             const todayData = runningData.lastMessages[0];
             const todate = new Date(todayData.date[0]);
@@ -142,8 +147,8 @@ module.exports = {
             console.assert(today.type == 'enigma', 'not an enigma');
 
             runningData.state = 'answerSending';
-            const data = JSON.stringify(runningData, null, 4);
-            fs.writeFileSync(__dirname + '/data/RunningData.json', data);
+            this.SaveRunningData(runningData);
+
             const m = await channel.messages.fetch(todayData.messageId);
             if (typeof (m) === 'Message') {
 
@@ -166,21 +171,19 @@ module.exports = {
             runningData.state = 'answerSent';
             dataChanged = true;
 
-            {
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: Answer sent');
-            }
+            console.log('[' + new Date().toLocaleString('fr-FR') + ']: Answer sent');
         }
 
         if (dataChanged) {
-            const data = JSON.stringify(runningData, null, 4);
-            fs.writeFileSync(__dirname + '/data/RunningData.json', data);
-
-            {
-                const currentTime = new Date();
-                console.log('[' + currentTime.toLocaleString('fr-FR') + ']: Data changed save it');
-            }
+            this.SaveRunningData(runningData);
         }
-    }
+    },
 
+    SaveRunningData(dataToSave) {
+        const runningDataPath = guildData.getFilePath("RunningData.json");
+        const dataJson = JSON.stringify(dataToSave, null, 4);
+        fs.writeFileSync(runningDataPath, dataJson);
+
+        console.log('[' + new Date().toLocaleString('fr-FR') + ']: Data changed saved it');
+    }
 }

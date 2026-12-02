@@ -1,5 +1,5 @@
 const { SlashCommandBuilder, MessageFlags } = require('discord.js');
-const { GetEmojiMashup } = require('../../emojiMashup.js');
+const emojiMashup = require('../../emojiMashup.js');
 
 module.exports = {
     category: 'emojiMashup',
@@ -15,7 +15,7 @@ module.exports = {
 
         const number = interaction.options.getInteger('number') ?? 2;
 
-        const mashup = GetEmojiMashup(number);
+        const mashup = emojiMashup.GetEmojiMashup(number);
         await interaction.reply({ content: mashup });
     },
 };

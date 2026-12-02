@@ -2,19 +2,29 @@ const schedule = require('node-schedule');
 
 module.exports = {
     ScheduleEmojiMashup(client, guildId, settings) {
-		const emojiMashupJobName = `emojiMashup:${guildId}`;
-		if (schedule.scheduledJobs[emojiMashupJobName])
-			return false;
+        const emojiMashupJobName = `emojiMashup:${guildId}`;
+        if (schedule.scheduledJobs[emojiMashupJobName])
+            return false;
 
         const cron = `0 ${settings.messageScheduleHour} * * ${settings.messageScheduleDay}`
 
         schedule.scheduleJob(emojiMashupJobName, cron, async function () {
             const channel = client.channels.cache.get(settings.channelId);
             if (channel === undefined) {
+                console.error(`[` + new Date().toLocaleString('fr-FR') + `]: No channel found with id ${settings.channelId}`);
                 return;
             }
             const mashup = this.GetEmojiMashup(settings.numberOfEmojis);
             console.log('[' + new Date().toLocaleString('fr-FR') + ']: Sending emoji mashup: ' + mashup);
+
+            channel.guild?.roles?.cache?.find(role =>
+                typeof role.name === 'string' && role.name.toLowerCase() === 'esthète'
+            );
+            if (role)
+                await channel.send(`<@&${role.id}> New mashup!!`);
+            else
+                console.error(`[` + new Date().toLocaleString('fr-FR') + `]: No role found`);
+
             await channel.send(mashup);
         });
         return true;

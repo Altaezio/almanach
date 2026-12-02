@@ -1,5 +1,5 @@
 const { SlashCommandBuilder, MessageFlags } = require('discord.js');
-const { ScheduleEmojiMashup } = require('../../emojiMashup.js');
+const emojiMashup = require('../../emojiMashup.js');
 const guildData = require('../../guildData.js');
 
 module.exports = {
@@ -10,7 +10,7 @@ module.exports = {
     async execute(interaction) {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         try {
-            if (ScheduleEmojiMashup(interaction.client, guildData.getGuildId(), guildData.getSettings().mashup))
+            if (emojiMashup.ScheduleEmojiMashup(interaction.client, guildData.getGuildId(), guildData.getSettings().mashup))
                 await interaction.editReply({ content: `Emoji Mashup scheduled.` });
             else
                 await interaction.editReply({ content: `Emoji Mashup already scheduled.` });
