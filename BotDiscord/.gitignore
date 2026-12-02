@@ -1,6 +1,7 @@
 config.json
 *.out
 *.err
+data/guilds/
 
 # Logs
 logs
