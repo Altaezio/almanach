@@ -4,8 +4,9 @@ const { clientId, thowId } = require('../config.json');
 module.exports = {
     name: Events.MessageCreate,
     execute(message) {
-        if (message.author.id == clientId)
+        if (message.author.id == clientId) {
             return;
+        }
 
         // --- FEUR RESPONSE --- //
         const quoiAnswer = ['feur', 'fure', 'feuse', 'tron', 'lity'];
@@ -14,9 +15,10 @@ module.exports = {
         // console.log(`as ${strippedMsg}`);
         if (strippedMsg.endsWith('quoi')) {
             message.reply({ content: quoiAnswer[Math.floor(Math.random() * quoiAnswer.length)] });
-            if (message.author.id == thowId)
+            if (message.author.id == thowId) {
                 message.reply({ content: 'feur, tiens un de plus pour toi :angry:', flags: MessageFlags.Ephemeral });
+            }
         }
         // --- //
     },
-}
+};

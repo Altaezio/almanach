@@ -14,10 +14,12 @@ module.exports = {
 
                 if (settings.almanach.doSchedule) {
                     try {
-                        if (ScheduleAlmanach(client, guild.id, settings.almanach))
-                            console.log(`Almanach scheduled.`);
-                        else
-                            console.log(`Almanach already scheduled.`);
+                        if (ScheduleAlmanach(client, guild.id, settings.almanach)) {
+                            console.log('Almanach scheduled.');
+                        }
+                        else {
+                            console.log('Almanach already scheduled.');
+                        }
                     }
                     catch (error) {
                         console.log(`Almanach not scheduled because of error:\n${error}`);
@@ -25,10 +27,12 @@ module.exports = {
                 }
                 if (settings.mashup.doSchedule) {
                     try {
-                        if (ScheduleEmojiMashup(client, guild.id, settings.mashup))
-                            console.log(`Emoji Mashup scheduled.`);
-                        else
-                            console.log(`Emoji Mashup already scheduled.`);
+                        if (ScheduleEmojiMashup(client, guild.id, settings.mashup)) {
+                            console.log('Emoji Mashup scheduled.');
+                        }
+                        else {
+                            console.log('Emoji Mashup already scheduled.');
+                        }
                     }
                     catch (error) {
                         console.log(`Emoji Mashup not scheduled because of error:\n${error}`);

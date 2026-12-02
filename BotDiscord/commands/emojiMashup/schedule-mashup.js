@@ -10,10 +10,12 @@ module.exports = {
     async execute(interaction) {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         try {
-            if (emojiMashup.ScheduleEmojiMashup(interaction.client, guildData.getGuildId(), guildData.getSettings().mashup))
-                await interaction.editReply({ content: `Emoji Mashup scheduled.` });
-            else
-                await interaction.editReply({ content: `Emoji Mashup already scheduled.` });
+            if (emojiMashup.ScheduleEmojiMashup(interaction.client, guildData.getGuildId(), guildData.getSettings().mashup)) {
+                await interaction.editReply({ content: 'Emoji Mashup scheduled.' });
+            }
+            else {
+                await interaction.editReply({ content: 'Emoji Mashup already scheduled.' });
+            }
         }
         catch (error) {
             console.error(error);

@@ -10,23 +10,27 @@ const defaultSettings = require('./defaultSettings.json');
 function getGuildId() {
     const context = guildContext.getStore();
     const guildId = context && typeof context === 'object' ? context.guildId : context;
-    if (!guildId)
+    if (!guildId) {
         throw new Error('Guild data accessed outside a Discord guild context');
+    }
     return guildId;
 }
 
 function getGuildDirectory(guildId = getGuildId()) {
-    if (!/^\d+$/.test(guildId))
+    if (!/^\d+$/.test(guildId)) {
         throw new Error(`Invalid Discord guild ID: ${guildId}`);
+    }
     const context = guildContext.getStore();
-    if (context && typeof context === 'object' && context.guildId === guildId)
+    if (context && typeof context === 'object' && context.guildId === guildId) {
         return context.directory;
+    }
     return path.join(guildsRoot, guildId);
 }
 
 function ensureGuildData(guildId = getGuildId(), guildDirectory = getGuildDirectory(guildId)) {
-    if (!/^\d+$/.test(guildId))
+    if (!/^\d+$/.test(guildId)) {
         throw new Error(`Invalid Discord guild ID: ${guildId}`);
+    }
     fs.mkdirSync(guildDirectory, { recursive: true });
 
     const settingsPath = path.join(guildDirectory, 'settings.json');
@@ -40,8 +44,9 @@ function ensureGuildData(guildId = getGuildId(), guildDirectory = getGuildDirect
 
 module.exports = {
     run(guildId, callback) {
-        if (!guildId)
+        if (!guildId) {
             throw new Error('This command can only be used in a Discord server');
+        }
         const currentContext = guildContext.getStore();
         const directory = currentContext && typeof currentContext === 'object' &&
             currentContext.guildId === guildId

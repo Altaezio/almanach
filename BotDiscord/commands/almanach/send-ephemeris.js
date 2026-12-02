@@ -13,6 +13,6 @@ module.exports = {
     async execute(interaction) {
         const forced = interaction.options.getBoolean('force-new') ?? false;
         await guildData.run(guildData.getGuildId(), () => almanachScheduler.SendEphemeris(interaction.client, guildData.getSettings().almanach, forced));
-        await interaction.reply({ content: "Ephemeris should be sent, execute again to get answer", flags: MessageFlags.Ephemeral });
+        await interaction.reply({ content: 'Ephemeris should be sent, execute again to get answer', flags: MessageFlags.Ephemeral });
     },
 };

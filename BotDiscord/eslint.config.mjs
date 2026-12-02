@@ -1,23 +1,24 @@
-import { defineConfig } from "eslint/config";
-import globals from "globals";
-import js from "@eslint/js";
+import { defineConfig } from 'eslint/config';
+import js from '@eslint/js';
 
-module.exports = [
+export default defineConfig([
   js.configs.recommended,
   {
+    files: ['**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
+      sourceType: 'commonjs',
     },
     rules: {
       'arrow-spacing': ['warn', { before: true, after: true }],
-      'brace-style': ['error', 'stroustrup', { allowSingleLine: true }],
+      'brace-style': ['error', 'stroustrup', { allowSingleLine: false }],
       'comma-dangle': ['error', 'always-multiline'],
       'comma-spacing': 'error',
       'comma-style': 'error',
-      curly: ['error', 'multi-line', 'consistent'],
+      curly: ['error', 'all'],
       'dot-location': ['error', 'property'],
       'handle-callback-err': 'off',
-      indent: ['error', 'tab'],
+      indent: ['error', 4],
       'keyword-spacing': 'error',
       'max-nested-callbacks': ['error', { max: 4 }],
       'max-statements-per-line': ['error', { max: 2 }],
@@ -34,6 +35,7 @@ module.exports = [
       'no-undef': 'off',
       'object-curly-spacing': ['error', 'always'],
       'prefer-const': 'error',
+      'prefer-template': 'error',
       quotes: ['error', 'single'],
       semi: ['error', 'always'],
       'space-before-blocks': 'error',
@@ -49,4 +51,4 @@ module.exports = [
       yoda: 'error',
     },
   },
-];
+]);

@@ -10,10 +10,12 @@ module.exports = {
     async execute(interaction) {
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         try {
-            if (almanachScheduler.ScheduleAlmanach(interaction.client, guildData.getGuildId(), guildData.getSettings().almanach))
-                await interaction.editReply({ content: `Almanach scheduled.` });
-            else
-                await interaction.editReply({ content: `Almanach already scheduled.` });
+            if (almanachScheduler.ScheduleAlmanach(interaction.client, guildData.getGuildId(), guildData.getSettings().almanach)) {
+                await interaction.editReply({ content: 'Almanach scheduled.' });
+            }
+            else {
+                await interaction.editReply({ content: 'Almanach already scheduled.' });
+            }
         }
         catch (error) {
             console.error(error);
