@@ -1,5 +1,6 @@
 const { almanachDataFiles, } = require('./globalSettings.json');
 const schedule = require('node-schedule');
+const guildData = require('./guildData.js');
 
 module.exports = {
     ScheduleAlmanach(client, guildId, settings) {
