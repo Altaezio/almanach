@@ -5,7 +5,7 @@ const schedule = require('node-schedule');
 const guildData = require('./guildData.js');
 
 module.exports = {
-    ScheduleAlmanach(client, guildId, settings) {
+    async ScheduleAlmanach(client, guildId, settings) {
         const almanachJobName = `almanach:${guildId}`;
         if (schedule.scheduledJobs[almanachJobName]) {
             return false;
@@ -14,7 +14,8 @@ module.exports = {
         const cron = `0 ${settings.messageScheduleHour},${settings.answerScheduleHour} * * *`;
 
         schedule.scheduleJob(almanachJobName, cron, async function() {
-            await guildData.run(guildId, () => this.SendEphemeris(client, settings));
+            const almanachScheduler = require('./almanachScheduler.js');
+            await guildData.run(guildId, () => almanachScheduler.SendEphemeris(client, settings));
         });
         return true;
     },
