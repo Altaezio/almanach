@@ -5,7 +5,7 @@ const schedule = require('node-schedule');
 const guildData = require('./guildData.js');
 
 module.exports = {
-    async ScheduleAlmanach(client, guildId, settings) {
+    ScheduleAlmanach(client, guildId, settings) {
         const almanachJobName = `almanach:${guildId}`;
         if (schedule.scheduledJobs[almanachJobName]) {
             return false;
