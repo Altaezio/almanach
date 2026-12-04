@@ -18,7 +18,7 @@ module.exports = {
             }
         }
         catch (error) {
-            console.error(error);
+            console.error(`[${new Date().toLocaleString('fr-FR')}]: Mashup not scheduled because of error:\n${error}`);
             await interaction.editReply({ content: `Emoji Mashup not scheduled because of error:\n${error}` });
         }
     },

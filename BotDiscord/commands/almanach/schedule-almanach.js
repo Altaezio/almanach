@@ -18,7 +18,7 @@ module.exports = {
             }
         }
         catch (error) {
-            console.error(error);
+            console.error(`[${new Date().toLocaleString('fr-FR')}]: Almanach not scheduled because of error:\n${error}`);
             await interaction.editReply({ content: `Almanach not scheduled because of error:\n${error}` });
         }
     },

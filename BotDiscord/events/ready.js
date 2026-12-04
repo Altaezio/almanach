@@ -7,7 +7,7 @@ module.exports = {
     name: Events.ClientReady,
     once: true,
     execute(client) {
-        console.log(`Ready! logged in as ${client.user.tag}`);
+        console.log(`[${new Date().toLocaleString('fr-FR')}]: Ready! logged in as ${client.user.tag}`);
         for (const guild of client.guilds.cache.values()) {
             guildData.run(guild.id, () => {
                 const settings = guildData.getSettings();
@@ -15,27 +15,27 @@ module.exports = {
                 if (settings.almanach.doSchedule) {
                     try {
                         if (ScheduleAlmanach(client, guild.id, settings.almanach)) {
-                            console.log('Almanach scheduled.');
+                            console.log(`[${new Date().toLocaleString('fr-FR')}]: Almanach scheduled.`);
                         }
                         else {
-                            console.log('Almanach already scheduled.');
+                            console.log(`[${new Date().toLocaleString('fr-FR')}]: Almanach already scheduled.`);
                         }
                     }
                     catch (error) {
-                        console.log(`Almanach not scheduled because of error:\n${error}`);
+                        console.error(`[${new Date().toLocaleString('fr-FR')}]: Almanach not scheduled because of error:\n${error}`);
                     }
                 }
                 if (settings.mashup.doSchedule) {
                     try {
                         if (ScheduleEmojiMashup(client, guild.id, settings.mashup)) {
-                            console.log('Emoji Mashup scheduled.');
+                            console.log(`[${new Date().toLocaleString('fr-FR')}]: Emoji Mashup scheduled.`);
                         }
                         else {
-                            console.log('Emoji Mashup already scheduled.');
+                            console.log(`[${new Date().toLocaleString('fr-FR')}]: Emoji Mashup already scheduled.`);
                         }
                     }
                     catch (error) {
-                        console.log(`Emoji Mashup not scheduled because of error:\n${error}`);
+                        console.error(`[${new Date().toLocaleString('fr-FR')}]: Emoji Mashup not scheduled because of error:\n${error}`);
                     }
                 }
             });

@@ -25,7 +25,7 @@ module.exports = {
             await interaction.reply({ content: `Command \`${newCommand.data.name}\` was reloaded!`, flags: MessageFlags.Ephemeral });
         }
         catch (error) {
-            console.error(error);
+            console.error(`[${new Date().toLocaleString('fr-FR')}]: Error while reloading a command:\n${error}`);
             await interaction.reply({ content: `There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``, flags: MessageFlags.Ephemeral });
         }
     },
