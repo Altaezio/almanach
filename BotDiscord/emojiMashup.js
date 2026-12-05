@@ -15,7 +15,8 @@ module.exports = {
                 console.error(`[${new Date().toLocaleString('fr-FR')}]: No channel found with id ${settings.channelId}`);
                 return;
             }
-            const mashup = this.GetEmojiMashup(settings.numberOfEmojis);
+            const mashupScheduler = require('./emojiMashup.js');
+            const mashup = mashupScheduler.GetEmojiMashup(settings.numberOfEmojis);
             console.log(`[${new Date().toLocaleString('fr-FR')}]: Sending emoji mashup: ${mashup}`);
 
             channel.guild?.roles?.cache?.find(role =>
