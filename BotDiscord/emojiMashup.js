@@ -19,8 +19,8 @@ module.exports = {
             const mashup = mashupScheduler.GetEmojiMashup(settings.numberOfEmojis);
             console.log(`[${new Date().toLocaleString('fr-FR')}]: Sending emoji mashup: ${mashup}`);
 
-            channel.guild?.roles?.cache?.find(role =>
-                typeof role.name === 'string' && role.name.toLowerCase() === 'esthète',
+            const role = channel.guild?.roles?.cache?.find(r =>
+                typeof r.name === 'string' && r.name.toLowerCase() === 'esthète',
             );
             if (role) {
                 await channel.send(`<@&${role.id}> New mashup!!`);
@@ -37,7 +37,7 @@ module.exports = {
         const emojiList = require('./data/emojiList.json');
         let mashup = '';
         for (let i = 0; i < numberOfEmojis; i++) {
-            mashup += emojiList[Math.floor(Math.random() * emojiList.length)];
+            mashup += emojiList.available[Math.floor(Math.random() * emojiList.available.length)];
         }
         return mashup;
     },
